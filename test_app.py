@@ -7,7 +7,7 @@ for name in app.radio[0].options:
     assert not app.exception and not app.error
 app.radio[0].set_value('Overview').run()
 app.multiselect[0].select('Hyderabad').run()
-assert app.metric[0].value!='173,726'
+assert any('Delivered orders' in m.value and '173,726' not in m.value for m in app.markdown)
 app.selectbox[0].select('All dates').run()
 assert not app.exception
 print('Passed')
